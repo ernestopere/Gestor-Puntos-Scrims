@@ -280,7 +280,42 @@
             document.getElementById(id).classList.remove('hidden');
         }
 
-        function confirmReset() { if(confirm("¿Seguro que deseas salir?")) location.reload(); }
+        function confirmReset() {
+
+    const opcion = prompt(
+        "Escribe:\n\n" +
+        "1 = Empezar torneo de nuevo\n" +
+        "2 = Cerrar sesión\n\n" +
+        "Selecciona una opción:"
+    );
+
+    if (opcion === "1") {
+
+        tournament.currentRound = 1;
+        tournament.isFinished = false;
+
+        tournament.teams.forEach(team => {
+            team.ptsPos = 0;
+            team.ptsKill = 0;
+            team.total = 0;
+        });
+
+        document.getElementById('btn-save').style.display = "block";
+        document.getElementById('stat-status').textContent = "En curso";
+
+        renderRoundEntry();
+        updateUI();
+
+        alert("✅ El torneo ha sido reiniciado.");
+
+    } else if (opcion === "2") {
+
+        if (confirm("¿Seguro que deseas cerrar sesión?")) {
+            location.reload();
+        }
+
+    }
+}
 
         function copyTable() {
             const sorted = [...tournament.teams].sort((a,b) => b.total - a.total);
