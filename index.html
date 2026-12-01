@@ -281,35 +281,6 @@
             document.getElementById(id).classList.remove('hidden');
         }
 
-        function restartTournament() {
-
-    if (!confirm("¿Deseas reiniciar el torneo? Se borrarán todos los resultados actuales.")) {
-        return;
-    }
-
-    tournament = {
-        currentRound: 1,
-        maxRounds: 3,
-        isFinished: false,
-        teams: [],
-        pointsConfig: {
-            1:15,
-            2:12,
-            3:10,
-            4:8,
-            5:6,
-            6:4,
-            7:2,
-            8:1
-        }
-    }
-
-    document.getElementById('btn-save').style.display = "block";
-    document.getElementById('stat-status').textContent = "En curso";
-
-    showScreen('setup-screen');
-}
-
         function confirmReset() { if(confirm("¿Seguro que deseas salir?")) location.reload(); }
 
         function copyTable() {
