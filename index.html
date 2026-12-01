@@ -279,46 +279,57 @@
             document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
         }
-
         function confirmReset() {
 
     const opcion = prompt(
-        "Escribe:\n\n" +
-        "1 = Empezar torneo de nuevo\n" +
-        "2 = Cerrar sesión\n\n" +
-        "Selecciona una opción:"
+        "Selecciona una opción:\n\n" +
+        "1 = Nuevo torneo\n" +
+        "2 = Cerrar sesión"
     );
 
-  if (opcion === "1") {
+    if (opcion === "1") {
 
-    tournament = {
-        currentRound: 1,
-        maxRounds: parseInt(document.getElementById('num-rounds').value),
-        isFinished: false,
-        teams: [],
-        pointsConfig: {
-            1:15,
-            2:12,
-            3:10,
-            4:8,
-            5:6,
-            6:4,
-            7:2,
-            8:1
+        const nTeams = parseInt(document.getElementById('num-teams').value);
+
+        tournament = {
+            currentRound: 1,
+            maxRounds: parseInt(document.getElementById('num-rounds').value),
+            isFinished: false,
+            teams: [],
+            pointsConfig: {
+                1:15,
+                2:12,
+                3:10,
+                4:8,
+                5:6,
+                6:4,
+                7:2,
+                8:1
+            }
+        };
+
+        document.getElementById('btn-save').style.display = "block";
+        document.getElementById('stat-status').textContent = "En curso";
+
+        const grid = document.getElementById('roster-inputs-grid');
+        grid.innerHTML = '';
+
+        for(let i = 1; i <= nTeams; i++) {
+            grid.innerHTML += `
+                <div class="bg-black/30 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                    <span class="text-green-500 font-black text-xs w-8 italic">#${i}</span>
+                    <input type="text"
+                           placeholder="Nombre del Equipo"
+                           class="roster-name-input bg-transparent border-b border-white/10 w-full outline-none text-sm py-1 focus:border-green-500">
+                </div>
+            `;
         }
-    };
 
-    document.getElementById('btn-save').style.display = "block";
-    document.getElementById('stat-status').textContent = "En curso";
-      
-    alert("✅ El torneo ha sido reiniciado.");
-      
-    goToRosterRegistration();
-    
-}    
+        showScreen('roster-screen');
+
     } else if (opcion === "2") {
 
-        if (confirm("¿Seguro que deseas cerrar sesión?")) {
+        if(confirm("¿Seguro que deseas cerrar sesión?")) {
             location.reload();
         }
 
